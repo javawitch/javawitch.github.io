@@ -55,7 +55,6 @@ body.home {
 }
 .home-nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; font-weight: 500; }
 .home-nav a { text-decoration: none; padding: 10px 0; }
-.home-nav .home-nav-resume { font-weight: 700; border-bottom: 3px solid $pink; }
 .home-nav a[aria-current="page"] { border-bottom: 3px solid $petal; }
 
 main { display: flex; flex-direction: column; gap: 72px; }
@@ -143,8 +142,6 @@ main { display: flex; flex-direction: column; gap: 72px; }
 .callout p { margin: 0; font-size: 16px; line-height: 1.6; }
 
 // Projects page
-.projects--full .project { align-items: start; }
-.projects--full .project-icon { padding-top: 6px; }
 .project-meta { margin: 0 0 2px; font-family: $pixel; font-size: 12px; }
 .project-name { margin: 0; font-family: $serif; font-weight: 400; font-size: 30px; line-height: 1.15; }
 .project-name a { text-decoration: none; }
