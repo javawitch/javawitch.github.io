@@ -3,17 +3,35 @@ layout: default
 title: Writing
 permalink: /writing/
 ---
-<div class="writing-header">
-  <h1>Writing</h1>
-  <p>Posts about software engineering, careers in tech, and the things I build.</p>
-</div>
-<ul class="post-list">
-  {% for post in site.posts %}
-  <li class="post-list-item">
-    <span class="post-date">{{ post.date | date: "%b %-d, %Y" }}</span>
-    <a class="post-list-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    <div class="post-excerpt">{{ post.excerpt }}</div>
-    <a class="read-more" href="{{ post.url | relative_url }}">read more</a>
-  </li>
-  {% endfor %}
-</ul>
+<section class="page-intro">
+  <h1 class="page-title">Writing</h1>
+  <p class="page-lede">Posts about software engineering, careers in tech, and the things I build.</p>
+</section>
+
+<section aria-labelledby="book-title">
+  <h2 class="section-title" id="book-title">Book</h2>
+  <ul class="entries">
+    <li class="entry">
+      <span class="entry-date">Apress</span>
+      <div>
+        <p class="entry-title"><a href="https://www.amazon.com/Software-Engineers-Guide-Seniority-Leadership/dp/1484287827">A Software Engineer's Guide to Seniority</a></p>
+        <p class="entry-desc">The advice I wish someone had given me before I became a senior software engineer. Self-published first, then picked up and published by Apress.</p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section aria-labelledby="posts-title">
+  <h2 class="section-title" id="posts-title">Posts</h2>
+  <ul class="entries">
+    {% for post in site.posts %}
+    <li class="entry">
+      <span class="entry-date">{{ post.date | date: "%b %-d, %Y" }}</span>
+      <div>
+        <p class="entry-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></p>
+        <div class="entry-desc">{{ post.excerpt | strip_html | truncatewords: 40 }}</div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

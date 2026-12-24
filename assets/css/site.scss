@@ -1,0 +1,225 @@
+---
+---
+// Site styles (layout A, Git Cute colors and type).
+// Plain CSS on purpose so it builds on GitHub Pages' Sass too.
+
+$ink: #28251F;
+$cream: #F4F0E9;
+$pink: #D9A9B5;
+$petal: #E98BAE;
+$sage: #A8B3A0;
+$taupe: #C8B8A2;
+$muted: #5a5347;
+$serif: 'Instrument Serif', Georgia, serif;
+$sans: 'DM Sans', system-ui, sans-serif;
+$hand: 'Caveat', cursive;
+$pixel: 'Silkscreen', monospace;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body.home {
+  margin: 0;
+  background: $cream;
+  color: $ink;
+  font-family: $sans;
+  -webkit-font-smoothing: antialiased;
+}
+
+.home a { color: $ink; }
+.home a:hover { color: $muted; }
+.home a:focus-visible { outline: 3px solid $petal; outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 8px;
+  background: $ink; color: $cream !important; padding: 8px 14px; z-index: 10;
+}
+.skip-link:focus { left: 8px; }
+
+.home-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+// Header
+.home-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px 24px;
+}
+.home-brand {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; font-weight: 700; font-size: 22px;
+}
+.home-nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; font-weight: 500; }
+.home-nav a { text-decoration: none; padding: 10px 0; }
+.home-nav .home-nav-resume { font-weight: 700; border-bottom: 3px solid $pink; }
+.home-nav a[aria-current="page"] { border-bottom: 3px solid $petal; }
+
+main { display: flex; flex-direction: column; gap: 72px; }
+
+// Hero
+.hero { display: flex; flex-direction: column; gap: 22px; }
+.hero-hello { display: flex; align-items: center; gap: 18px; }
+.hero-avatar {
+  width: 96px; height: 96px; flex: 0 0 auto;
+  border-radius: 50%; background: $pink; border: 2px solid $ink; overflow: hidden;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.hero-hi { font-family: $hand; font-size: 28px; font-weight: 700; }
+.hero h1 {
+  margin: 0; font-family: $serif; font-weight: 400;
+  font-size: clamp(40px, 8vw, 64px); line-height: 1.02;
+}
+.hero-intro { margin: 0; font-size: 19px; line-height: 1.6; }
+.hero-open {
+  margin: 0; font-size: 17px; font-weight: 700;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-open::before {
+  content: ""; width: 12px; height: 12px; flex: 0 0 auto;
+  background: $sage; border: 2px solid $ink;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.btn {
+  font-weight: 700; font-size: 16px; text-decoration: none;
+  background: $ink; color: $cream !important; border: 2px solid $ink; padding: 13px 22px;
+}
+.btn:hover { background: $muted; border-color: $muted; }
+.text-link { font-weight: 700; padding: 13px 4px; }
+
+// Section headings
+.section-title {
+  margin: 0 0 18px; font-family: $serif; font-weight: 400;
+  font-size: 44px; line-height: 1;
+}
+
+// Projects
+.projects { margin: 0; padding: 0; list-style: none; border-bottom: 2px solid $ink; }
+.project {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 20px; align-items: center;
+  padding: 22px 0; border-top: 2px solid $ink;
+}
+.project-icon { display: flex; justify-content: center; }
+.project h3 { margin: 0; font-family: $serif; font-weight: 400; font-size: 30px; }
+.project-label { font-family: $pixel; font-size: 12px; vertical-align: middle; margin-left: 8px; }
+.project p { margin: 4px 0 0; font-size: 16px; line-height: 1.55; }
+.project p a { font-weight: 700; }
+
+// Speaking + writing lists
+.entries { margin: 0; padding: 0; list-style: none; }
+.entry {
+  display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px;
+  padding: 12px 0; border-top: 1px solid $taupe;
+}
+.entry-date { font-family: $pixel; font-size: 12px; padding-top: 4px; }
+.entry-title { font-size: 17px; }
+.entry-title a { text-decoration: none; }
+.entry-title a:hover { text-decoration: underline; }
+.entry-venue { color: $petal; }
+.more { margin: 14px 0 0; }
+.more a { font-weight: 700; }
+
+// Footer
+.home-footer {
+  display: flex; flex-wrap: wrap; gap: 8px 22px;
+  padding-top: 24px; border-top: 2px solid $ink; font-size: 15px;
+}
+.home-footer a { padding: 8px 0; }
+
+// ── Inner pages ─────────────────────────────────────────────
+.page-intro { display: flex; flex-direction: column; gap: 18px; }
+.page-title {
+  margin: 0; font-family: $serif; font-weight: 400;
+  font-size: clamp(40px, 8vw, 60px); line-height: 1.02;
+}
+.page-lede { margin: 0; font-size: 19px; line-height: 1.6; }
+.callout {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+  border: 2px solid $ink; background: #fff; padding: 22px 24px;
+}
+.callout p { margin: 0; font-size: 16px; line-height: 1.6; }
+
+// Projects page
+.projects--full .project { align-items: start; }
+.projects--full .project-icon { padding-top: 6px; }
+.project-meta { margin: 0 0 2px; font-family: $pixel; font-size: 12px; }
+.project-name { margin: 0; font-family: $serif; font-weight: 400; font-size: 30px; line-height: 1.15; }
+.project-name a { text-decoration: none; }
+.project-name a:hover { text-decoration: underline; }
+
+.tags { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { font-size: 13px; border: 1.5px solid $ink; padding: 3px 10px; background: #fff; }
+
+// Entry details (speaking, writing)
+.entry > div { min-width: 0; }
+.entry .entry-title { margin: 0; }
+.entry-sub { margin: 2px 0 0; font-size: 14px; color: $muted; }
+.entry-desc { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: $muted; }
+.entry-links { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; font-weight: 700; }
+.entry-more { margin-top: 8px; font-size: 15px; line-height: 1.55; }
+.entry-more summary { cursor: pointer; font-weight: 700; font-size: 14px; }
+.entry-more p { margin: 8px 0 0; color: $muted; }
+.badge {
+  font-family: $pixel; font-size: 11px; border: 1.5px solid $ink; padding: 1px 6px;
+  vertical-align: middle; background: $sage;
+}
+
+// About
+.about-role { margin: 6px 0 0; font-size: 18px; font-weight: 500; }
+.skill-groups { display: flex; flex-direction: column; gap: 22px; }
+.group-label { margin: 0; font-family: $pixel; font-size: 12px; font-weight: 400; }
+.values { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.values li { border: 2px solid $ink; background: #fff; padding: 18px 20px; }
+.values h3 { margin: 0 0 6px; font-family: $serif; font-weight: 400; font-size: 26px; line-height: 1.1; }
+.values p { margin: 0; font-size: 15px; line-height: 1.55; }
+.currently { margin: 0; }
+.currently > div {
+  display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px;
+  padding: 12px 0; border-top: 1px solid $taupe;
+}
+.currently dt { font-family: $pixel; font-size: 12px; padding-top: 4px; }
+.currently dd { margin: 0; font-size: 17px; }
+
+// Posts
+.post { display: flex; flex-direction: column; gap: 32px; }
+.post-header { display: flex; flex-direction: column; gap: 12px; }
+.post-meta { margin: 0; font-family: $pixel; font-size: 12px; }
+.post-content { font-size: 18px; line-height: 1.7; }
+.post-content > :first-child { margin-top: 0; }
+.post-content h2, .post-content h3 {
+  font-family: $serif; font-weight: 400; line-height: 1.1; margin: 1.6em 0 0.4em;
+}
+.post-content h2 { font-size: 36px; }
+.post-content h3 { font-size: 28px; }
+.post-content img { max-width: 100%; height: auto; }
+.post-content blockquote {
+  margin: 1.4em 0; padding: 4px 0 4px 20px; border-left: 4px solid $petal; color: $muted;
+}
+.post-content code {
+  font-size: 0.88em; background: #fff; border: 1px solid $taupe; padding: 1px 5px;
+}
+.post-content pre {
+  overflow-x: auto; background: $ink; color: $cream; padding: 18px 20px; font-size: 14px; line-height: 1.55;
+}
+.post-content pre code { background: none; border: 0; padding: 0; color: inherit; font-size: inherit; }
+.post-content table { border-collapse: collapse; width: 100%; font-size: 16px; }
+.post-content th, .post-content td { border: 1px solid $taupe; padding: 8px 10px; text-align: left; }
+.post-footer { border-top: 2px solid $ink; padding-top: 18px; }
+.post-footer .tags { margin-top: 0; }
+
+// 404
+.not-found-code { margin: 0; font-family: $pixel; font-size: 64px; line-height: 1; color: $petal; }
+
+@media (max-width: 560px) {
+  .home-wrap { padding-top: 32px; gap: 56px; }
+  main { gap: 56px; }
+  .project { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
+  .project-icon svg { max-width: 64px; height: auto; }
+  .entry { grid-template-columns: 1fr; gap: 2px; }
+  .section-title { font-size: 38px; }
+  .currently > div { grid-template-columns: 1fr; gap: 2px; }
+  .post-content { font-size: 17px; }
+}
