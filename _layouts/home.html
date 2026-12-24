@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <title>{% if page.title %}{{ page.title }} &mdash; {% endif %}{{ site.title }}</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 7 7%22 shape-rendering=%22crispEdges%22><path fill=%22%2328251F%22 d=%22M3 0h1v7H3zM0 3h7v1H0z%22/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&family=Caveat:wght@700&family=Silkscreen&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+</head>
+<body class="home">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="home-wrap">
+    <header class="home-header">
+      <a class="home-brand" href="{{ '/' | relative_url }}">{% include pixel/sparkle.svg %} {{ site.title }}</a>
+      <nav class="home-nav" aria-label="Main">
+        <a href="#built">Built</a>
+        <a href="#speaking">Speaking</a>
+        <a href="#writing">Writing</a>
+        <a class="home-nav-resume" href="{{ '/assets/Jocelyn_Harper_Resume.pdf' | relative_url }}">Resume</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      {{ content }}
+    </main>
+
+    <footer class="home-footer">
+      <a href="https://github.com/javawitch">GitHub</a>
+      <a href="https://linkedin.com/in/jocelyn-harper">LinkedIn</a>
+      <a href="https://gitcute.com">Git Cute</a>
+      <a href="https://getbixly.com">Bixly</a>
+      <a href="mailto:hello@jocelyn.dev">hello@jocelyn.dev</a>
+    </footer>
+  </div>
+</body>
+</html>

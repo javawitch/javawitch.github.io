@@ -1,18 +1,88 @@
 ---
-layout: default
-title: Staff Software Engineer, Consultant, Speaker, Author, & Builder of Cute Things
+layout: home
+title: Staff Software Engineer
 ---
-<div class="writing-header">
-  <h1>Hi, I'm Jocelyn!</h1>
-  <p>Welcome to my slightly chaotic website where I keep a record of everything that I have accomplished in tech thus far, and maybe a bit of a portfolio as well. <b>I am currently looking for clients for consulting and/or FTE opportunities so be sure to check out the <a href="/about">About</a> section to see if we could be a good fit.</b><br><br>Thanks and have fun!</p>
-</div>
-<ul class="post-list">
-  {% for post in site.posts %}
-  <li class="post-list-item">
-    <span class="post-date">{{ post.date | date: "%b %-d, %Y" }}</span>
-    <a class="post-list-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    <div class="post-excerpt">{{ post.excerpt }}</div>
-    <a class="read-more" href="{{ post.url | relative_url }}">read more</a>
-  </li>
-  {% endfor %}
-</ul>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-hello">
+    <span class="hero-avatar" role="img" aria-label="Pixel-art portrait of Jocelyn at a laptop">{% include pixel/portrait.svg %}</span>
+    <span class="hero-hi">hi, I'm Jocelyn!</span>
+  </div>
+  <h1 id="hero-title">Staff Software Engineer building <em>reliable platforms</em> and more productive engineers.</h1>
+  <p class="hero-intro">11 years of software engineering experience in Java, Go, and distributed systems with a focus in modern system sustainability. Now building agentic systems and tools, like Bixly. Author, speaker, and founder of Git Cute and Bixly.</p>
+  <p class="hero-open">I am open to new opportunities. Let's connect!</p>
+  <div class="hero-actions">
+    <a class="btn" href="mailto:hello@jocelyn.dev">hello@jocelyn.dev</a>
+    <a class="text-link" href="https://linkedin.com/in/jocelyn-harper">LinkedIn</a>
+    <a class="text-link" href="https://github.com/javawitch">GitHub</a>
+  </div>
+</section>
+
+<section id="built" aria-labelledby="built-title">
+  <h2 class="section-title" id="built-title">Things I've built</h2>
+  <ul class="projects">
+    <li class="project">
+      <div class="project-icon" role="img" aria-label="Pixel Git Cute wand">{% include pixel/gitcute.svg %}</div>
+      <div>
+        <h3>Git Cute <span class="project-label">gitcute.com</span></h3>
+        <p>My creative technology studio: websites, templates, a learning lab and a podcast. <a href="https://gitcute.com">Visit</a></p>
+      </div>
+    </li>
+    <li class="project">
+      <div class="project-icon" role="img" aria-label="Pixel invoice and coin">{% include pixel/bixly.svg %}</div>
+      <div>
+        <h3>Bixly <span class="project-label">getbixly.com</span></h3>
+        <p>An assistant for small business owners and freelancers to handle chasing invoice payments. <a href="https://getbixly.com">Visit</a></p>
+      </div>
+    </li>
+    <li class="project">
+      <div class="project-icon" role="img" aria-label="Pixel gems">{% include pixel/witchgems.svg %}</div>
+      <div>
+        <h3>Witch Gems <span class="project-label">VS Code theme</span></h3>
+        <p>A dark VSCode theme from the original Git Cute palette circa 2019. Currently has 2k+ installs! <a href="https://github.com/javawitch/witchgems-theme">GitHub</a></p>
+      </div>
+    </li>
+    <li class="project">
+      <div class="project-icon" role="img" aria-label="Pixel flower with a falling petal">{% include pixel/petal.svg %}</div>
+      <div>
+        <h3>Petal <span class="project-label">Jekyll theme</span></h3>
+        <p>A framework-free Jekyll theme for GitHub Pages, light and dark. <a href="https://github.com/javawitch/javawitch.github.io">GitHub</a></p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section id="speaking" aria-labelledby="speaking-title">
+  <h2 class="section-title" id="speaking-title">Speaking</h2>
+  <ul class="entries">
+    <li class="entry">
+      <span class="entry-date">2023</span>
+      <span class="entry-title"><a href="https://leaddev.com/hiring/stress-free-onboarding-staff-engineer">Stress-free onboarding as a Staff+ engineer</a><span class="entry-venue"> · LeadDev</span></span>
+    </li>
+    <li class="entry">
+      <span class="entry-date">2021</span>
+      <span class="entry-title"><a href="https://stackoverflow.blog/2021/01/19/podcast-305-what-does-it-mean-to-be-a-senior-software-engineer/">What does it mean to be a senior engineer?</a><span class="entry-venue"> · Stack Overflow Podcast</span></span>
+    </li>
+    <li class="entry">
+      <span class="entry-date">2019</span>
+      <span class="entry-title"><a href="https://www.youtube.com/watch?v=bBfHIu3zsos">Constantly Ignore, Constantly Deflecting</a><span class="entry-venue"> · devopsdays Philadelphia</span></span>
+    </li>
+  </ul>
+  <p class="more"><a href="{{ '/speaking/' | relative_url }}">All appearances</a></p>
+</section>
+
+<section id="writing" aria-labelledby="writing-title">
+  <h2 class="section-title" id="writing-title">Writing</h2>
+  <ul class="entries">
+    <li class="entry">
+      <span class="entry-date">Book</span>
+      <span class="entry-title"><a href="https://www.amazon.com/Software-Engineers-Guide-Seniority-Leadership/dp/1484287827">A Software Engineer's Guide to Seniority</a><span class="entry-venue"> · Apress</span></span>
+    </li>
+    {% for post in site.posts limit: 2 %}
+    <li class="entry">
+      <span class="entry-date">{{ post.date | date: "%b %-d, %Y" }}</span>
+      <span class="entry-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a><span class="entry-venue"> · Blog</span></span>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="more"><a href="{{ '/writing/' | relative_url }}">All posts</a></p>
+</section>

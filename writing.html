@@ -1,0 +1,19 @@
+---
+layout: default
+title: Writing
+permalink: /writing/
+---
+<div class="writing-header">
+  <h1>Writing</h1>
+  <p>Posts about software engineering, careers in tech, and the things I build.</p>
+</div>
+<ul class="post-list">
+  {% for post in site.posts %}
+  <li class="post-list-item">
+    <span class="post-date">{{ post.date | date: "%b %-d, %Y" }}</span>
+    <a class="post-list-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    <div class="post-excerpt">{{ post.excerpt }}</div>
+    <a class="read-more" href="{{ post.url | relative_url }}">read more</a>
+  </li>
+  {% endfor %}
+</ul>
